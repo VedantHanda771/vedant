@@ -22,8 +22,8 @@ export const PROFILE = {
     {
       id: 'linkedin',
       label: 'LinkedIn',
-      url: 'https://linkedin.com/in/vedanthanda',
-      handle: 'in/vedanthanda',
+      url: 'https://www.linkedin.com/in/vedant-handa/',
+      handle: 'in/vedant-handa',
     },
     {
       id: 'github',
