@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import ContributionSkyline from '../components/ContributionSkyline'
 import { ArrowUpRight, RefreshCw } from 'lucide-react'
 import {
   PolarAngleAxis,
