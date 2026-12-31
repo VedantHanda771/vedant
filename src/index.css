@@ -495,7 +495,7 @@ a:focus-visible {
   grid-template-columns: 1fr 1.1fr 2fr 1fr;
   gap: 24px;
   align-items: start;
-  max-width: 1180px;
+  max-width: none;
 }
 
 .info-col {
@@ -632,7 +632,7 @@ html[data-theme='terminal'] .hero-wordmark {
   display: grid;
   grid-template-columns: minmax(260px, 0.85fr) minmax(320px, 1.25fr);
   gap: 56px;
-  max-width: 1180px;
+  max-width: none;
 }
 
 .subpage-kicker {
@@ -839,7 +839,7 @@ html[data-theme='terminal'] .hero-wordmark {
 
 /* ---------- ACTIVITY (Live GitHub Integration) ---------- */
 .activity-container {
-  max-width: 1100px;
+  max-width: none;
   display: flex;
   flex-direction: column;
   gap: 40px;
@@ -942,6 +942,7 @@ html[data-theme='terminal'] .hero-wordmark {
   padding: 24px 26px;
 }
 
+
 .panel-top {
   display: flex;
   align-items: baseline;
@@ -985,20 +986,27 @@ html[data-theme='terminal'] .hero-wordmark {
 }
 
 .heatmap-scroll {
+  width: 100%;
+  max-width: 100%;
   overflow-x: auto;
   padding-bottom: 6px;
 }
 
 .heatmap-grid-wrap {
-  display: inline-flex;
+  display: flex;
   flex-direction: column;
   gap: 6px;
-  min-width: 100%;
+  width: 100%;
+  min-width: 0;
 }
 
+/* Month labels */
 .heatmap-months {
   display: grid;
   margin-left: 30px;
+  width: calc(100% - 30px);
+  grid-template-columns: repeat(var(--week-count), minmax(0, 1fr));
+  gap: var(--gap, 4px);
   font-family: var(--font-mono);
   font-size: 9px;
   letter-spacing: 0.08em;
@@ -1006,17 +1014,21 @@ html[data-theme='terminal'] .hero-wordmark {
   color: var(--dimmer);
 }
 
+/* Main heatmap row */
 .heatmap-row-main {
   display: flex;
   gap: 6px;
   align-items: flex-start;
+  width: 100%;
 }
 
+/* Weekday labels */
 .heatmap-days-label {
   display: grid;
   grid-template-rows: repeat(7, var(--cell, 12px));
   gap: var(--gap, 4px);
   width: 24px;
+  flex: 0 0 24px;
   font-family: var(--font-mono);
   font-size: 8.5px;
   color: var(--dimmer);
@@ -1028,16 +1040,58 @@ html[data-theme='terminal'] .hero-wordmark {
   justify-content: flex-end;
 }
 
+/* Full-year columns */
 .heatmap-columns {
   display: grid;
-  grid-auto-flow: column;
+  grid-template-columns: repeat(var(--week-count), minmax(0, 1fr));
   gap: var(--gap, 4px);
+  flex: 1;
+  min-width: 0;
 }
 
 .heatmap-week-col {
   display: grid;
-  grid-template-rows: repeat(7, var(--cell, 12px));
+  grid-template-rows: repeat(7, auto);
   gap: var(--gap, 4px);
+  min-width: 0;
+}
+
+.heatmap-week-col .heat-cell {
+  width: 100%;
+  aspect-ratio: 1;
+  height: auto;
+  min-width: 0;
+  padding: 0;
+}
+
+/* Compact 3-month layout */
+.is-compact .heatmap-grid-wrap {
+  width: max-content;
+}
+
+.is-compact .heatmap-months {
+  width: max-content;
+  grid-template-columns: repeat(var(--week-count), var(--cell));
+}
+
+.is-compact .heatmap-row-main {
+  width: max-content;
+}
+
+.is-compact .heatmap-columns {
+  display: grid;
+  grid-template-columns: repeat(var(--week-count), var(--cell));
+  flex: none;
+}
+
+.is-compact .heatmap-week-col {
+  grid-template-rows: repeat(7, var(--cell));
+}
+
+.is-compact .heatmap-week-col .heat-cell {
+  width: var(--cell);
+  height: var(--cell);
+  aspect-ratio: auto;
 }
 
 .heat-cell {
@@ -1357,7 +1411,7 @@ html[data-theme='terminal'] .hero-wordmark {
   display: grid;
   grid-template-columns: minmax(260px, 1.15fr) minmax(240px, 0.85fr);
   gap: 56px;
-  max-width: 1040px;
+  max-width: none;
 }
 
 .about-prose {

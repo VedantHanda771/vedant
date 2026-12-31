@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import ContributionSkyline from '../components/ContributionSkyline'
+
+import { motion } from 'framer-motion'
 import { ArrowUpRight, RefreshCw } from 'lucide-react'
 import {
   PolarAngleAxis,
@@ -145,7 +146,8 @@ export default function ActivityView() {
         setData(res)
         if (codingRes) setCoding(codingRes)
         const years = res.contributions?.years || []
-        setPeriod((curr) => (curr === '3m' || years.includes(curr) ? curr : years[0] || '3m'))
+        setPeriod('3m')
+        // setPeriod((curr) => (curr === '3m' || years.includes(curr) ? curr : years[0] || '3m'))
       })
       .catch((err) => {
         if (!cancelled) setError(err instanceof Error ? err.message : 'Unable to load GitHub data.')
@@ -308,8 +310,26 @@ export default function ActivityView() {
               </div>
             </div>
 
-            <section className="panel-block" style={{ '--cell': period === '3m' ? '18px' : '12px', '--gap': period === '3m' ? '5px' : '4px' }}>
-              <div className="panel-top">
+<motion.section
+  layout
+  className={`panel-block contribution-panel ${
+    period === '3m' ? 'is-compact' : 'is-full'
+  }`}
+  style={{
+  width: period === '3m' ? 'fit-content' : '100%',
+  maxWidth: '100%',
+  '--cell': period === '3m' ? '18px' : '12px',
+  '--gap': period === '3m' ? '5px' : '4px',
+  '--week-count': weeks.length,
+  marginInline: 'auto',
+}}
+  transition={{
+    layout: {
+      duration: 0.55,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  }}
+>          <div className="panel-top">
                 <h2 className="panel-title">Contribution Calendar</h2>
                 <div className="period-tabs" role="tablist">
                   <button
@@ -342,7 +362,13 @@ export default function ActivityView() {
                 <div className="heatmap-grid-wrap" onMouseLeave={() => setTip(null)}>
                   <div
                     className="heatmap-months"
-                    style={{ gridTemplateColumns: `repeat(${weeks.length}, var(--cell))`, gap: 'var(--gap)' }}
+                    style={{
+  gridTemplateColumns:
+    period === '3m'
+      ? `repeat(${weeks.length}, var(--cell))`
+      : `repeat(${weeks.length}, minmax(0, 1fr))`,
+  gap: 'var(--gap)',
+}}
                   >
                     {weeks.map((_, idx) => {
                       const hit = markers.find((m) => m.i === idx)
@@ -392,7 +418,7 @@ export default function ActivityView() {
                   <span>More</span>
                 </div>
               </div>
-            </section>
+            </motion.section>
 
             <section className="panel-block">
               <div className="panel-top">
